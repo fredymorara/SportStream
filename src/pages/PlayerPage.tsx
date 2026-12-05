@@ -235,7 +235,6 @@ const PlayerPage: React.FC = () => {
         <aside className="flex shrink-0 flex-col border border-border bg-surface lg:sticky lg:top-[calc(72px+1.5rem)] lg:w-[340px] xl:w-[380px]">
           <div className="border-b border-border p-5">
             <h1 className="sr-only">{match.title}</h1>
-            <p className="sig-stamp mb-3 text-xs text-muted">Event details</p>
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`sig-stamp px-2 py-1 text-xs ${

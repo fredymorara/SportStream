@@ -218,17 +218,7 @@ const HomePage: React.FC = () => {
                 Watch {featuredMatch.title}
               </button>
   
-              <div className="relative z-10 flex min-h-[clamp(360px,44vw,540px)] flex-col justify-between p-5 sm:p-8 lg:p-10">
-                <div className="flex items-center gap-3">
-                  <span className="font-display text-xs font-bold uppercase tracking-[0.22em] text-accent">
-                    Featured fixture
-                  </span>
-                  <span className="h-px flex-1 bg-border-bright" />
-                  <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-                    {featuredMatch.category}
-                  </span>
-                </div>
-  
+              <div className="relative z-10 flex min-h-[clamp(360px,44vw,540px)] flex-col justify-end p-5 sm:p-8 lg:p-10">
                 <div className="max-w-3xl">
                   <ScoreBug match={featuredMatch} />
                   <div className="mt-6 flex flex-wrap items-center gap-4">

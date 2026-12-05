@@ -165,21 +165,16 @@ const LandingPage: React.FC = () => {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-border bg-pitch/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-3 px-4 sm:gap-6 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-10">
           <Link to="/app" className="flex shrink-0 items-center gap-2.5" aria-label="View events">
             <span aria-hidden="true" className="h-3 w-3 bg-signal" />
             <span className="font-display text-2xl font-extrabold lowercase tracking-tight sm:text-3xl">
               sportstream
             </span>
           </Link>
-          <nav aria-label="Sections" className="hidden items-center gap-6 md:flex">
-            <a href="#sports" className="font-display text-sm font-semibold uppercase tracking-wider text-muted hover:text-accent">Sports</a>
-            <a href="#how" className="font-display text-sm font-semibold uppercase tracking-wider text-muted hover:text-accent">How it works</a>
-            <a href="#questions" className="font-display text-sm font-semibold uppercase tracking-wider text-muted hover:text-accent">Questions</a>
-          </nav>
           <Link
             to="/app"
-            className="sig-stamp ml-auto bg-accent px-3 py-2.5 text-xs text-ink-inverse hover:bg-accent-hover sm:px-5"
+            className="sig-stamp bg-accent px-3 py-2.5 text-xs text-ink-inverse hover:bg-accent-hover sm:px-5"
           >
             View events
           </Link>
@@ -340,7 +335,7 @@ const LandingPage: React.FC = () => {
               {posterWall.map((match, index) => (
                 <Link
                   key={match.id}
-                  to="/app"
+                  to={`/watch/${encodeURIComponent(match.uriName)}`}
                   style={{ animationDelay: `${Math.min(index * 30, 180)}ms` }}
                   className="poster-tile-in group relative block border border-border transition-colors hover:border-accent"
                 >
@@ -380,58 +375,6 @@ const LandingPage: React.FC = () => {
             </p>
           )}
         </section>
-
-        <section id="how" className="border-y border-border bg-surface">
-          <div className="mx-auto grid max-w-[1600px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:px-10">
-            <div>
-              <h2 className="font-display text-4xl font-extrabold uppercase leading-none sm:text-6xl">
-                How it works
-              </h2>
-              <p className="mt-4 max-w-md text-sm text-muted [text-wrap:pretty]">
-                Find a match in seconds—no account or setup required.
-              </p>
-            </div>
-            <ol className="divide-y divide-border border-y border-border">
-              {[
-                ["01", "Pick your sport", "Filter the board to a single sport, or search for a team or league."],
-                ["02", "See what’s live first", "Live matches appear at the top, followed by upcoming kickoffs in order."],
-                ["03", "Check status", "Every match is labeled LIVE, WAITING, or ENDED before you open it."],
-              ].map(([number, title, copy]) => (
-                <li key={number} className="grid grid-cols-[56px_1fr] gap-4 py-5 sm:grid-cols-[72px_1fr]">
-                  <span className="font-display text-3xl font-extrabold text-accent">{number}</span>
-                  <div>
-                    <h3 className="font-display text-xl font-bold uppercase text-ink">{title}</h3>
-                    <p className="mt-1 text-sm text-muted">{copy}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section id="questions" className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-10">
-          <div className="mb-8 border-b-2 border-ink pb-4">
-            <h2 className="font-display text-4xl font-extrabold uppercase leading-none sm:text-6xl">
-              Questions
-            </h2>
-          </div>
-          <div className="grid gap-8 lg:grid-cols-3">
-            {[
-              ["Does SportStream host streams?", "No. Fixtures and streams come from public third-party sources. Copyright belongs to the original sources."],
-              ["Why is a fixture listed without a stream?", "Some sources list a match before its stream is ready. Those rows are labeled WAITING so you know before you open it."],
-              ["Can I search for a team?", "Yes. Use search on the board to filter by team, competition, or league across all sports."],
-            ].map(([question, answer]) => (
-              <div key={question}>
-                <h3 className="font-display text-xl font-bold uppercase text-ink">{question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{answer}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-12 border-l border-border-bright pl-5 text-sm text-muted">
-            This is an educational project. SportStream does not create, host or
-            provide streams; playback uses sources returned by third-party APIs.
-          </p>
-        </section>
       </main>
 
       <footer className="border-t border-border bg-surface">
@@ -450,7 +393,7 @@ const LandingPage: React.FC = () => {
         </div>
         <div className="mx-auto flex max-w-[1600px] flex-col gap-2 border-t border-border px-4 py-5 text-xs text-muted sm:flex-row sm:justify-between sm:px-6 lg:px-10">
           <span>© {new Date().getFullYear()} SportStream. Educational project.</span>
-          <span>Events and streams come from third-party sources.</span>
+          <span>Fixtures and streams come from third-party sources; SportStream does not host streams.</span>
         </div>
       </footer>
     </div>
