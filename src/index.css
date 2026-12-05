@@ -168,6 +168,16 @@ input:focus-visible,
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+button:active,
+.sig-stamp:active {
+  transform: scale(0.97);
 }
 
 .match-grid-section,
@@ -253,6 +263,19 @@ input:focus-visible,
   animation: scorebug-strip 280ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
 }
 
+@keyframes page-enter-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter {
+  animation: page-enter-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @keyframes view-cut-in {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -294,6 +317,7 @@ input:focus-visible,
   }
 
   /* Keep the state and the words; drop the spatial arrival. */
+  .page-enter,
   .scorebug__head,
   .scorebug__plate--left,
   .scorebug__plate--right,

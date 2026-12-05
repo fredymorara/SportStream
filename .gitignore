@@ -25,6 +25,7 @@ dist-ssr
 
 # AI Agents
 .agents
+.agent
 .github
 .opencode
 .impeccable

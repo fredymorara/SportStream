@@ -143,6 +143,7 @@ const PlayerPage: React.FC = () => {
     null;
   return (
     <MainLayout>
+      <div className="page-enter">
       <Helmet>
         <title>{match.title} | SportStream — Event Guide</title>
         <meta
@@ -305,6 +306,7 @@ const PlayerPage: React.FC = () => {
         Educational project. Feeds come from third-party sources; SportStream does
         not host or provide streams.
       </p>
+      </div>
     </MainLayout>
   );
 };

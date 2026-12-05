@@ -158,6 +158,7 @@ const HomePage: React.FC = () => {
 
   return (
     <MainLayout>
+      <div className="page-enter">
       {selectedSport === "all" && (
         <h1 className="sr-only">Live sports fixtures</h1>
       )}
@@ -298,6 +299,7 @@ const HomePage: React.FC = () => {
           not host or provide streams.
         </p>
       </footer>
+      </div>
     </MainLayout>
   );
 };
